@@ -12,7 +12,7 @@ First login flow:
 Register a new user using email address.
 
 ```bash
-curl -X POST http://hivex.revolko.com/api/v1/users/register \
+curl -X POST http://revolko.com/api/v1/users/register \
 --header "Content-Type: application/x-www-form-urlencoded" \
 --data "user[email]=test@example.com"
 ```
@@ -20,10 +20,10 @@ curl -X POST http://hivex.revolko.com/api/v1/users/register \
 The request triggers a login email.
 
 ### GET /users/log-in/:token
-A log-in email contains a log-in link: `http://hivex.revolko.com/api/v1/users/log-in/<token>`. Users can log in by clicking the link or by sending the request.
+A log-in email contains a log-in link: `http://revolko.com/api/v1/users/log-in/<token>`. Users can log in by clicking the link or by sending the request.
 
 ```bash
-curl http://hivex.revolko.com/api/v1/users/log-in/generated-token \
+curl http://revolko.com/api/v1/users/log-in/generated-token \
 --header "Accept: application/json"
 ```
 
@@ -33,7 +33,7 @@ The response is the JWT token. This token must be saved by user. It will be used
 After log in (obtaining JWT token) user can set/update their password.
 
 ```bash
-curl -X PUT http://hivex.revolko.com/api/v1/users/settings \
+curl -X PUT http://revolko.com/api/v1/users/settings \
 --header "Content-Type: application/x-www-form-urlencoded" \
 --header "Authorization: Bearer <JWT token>" \
 --data "action=update_password&user[password]=MyNewPassw0rd&user[password_confirmation]=MyNewPassw0rd"
@@ -42,7 +42,7 @@ curl -X PUT http://hivex.revolko.com/api/v1/users/settings \
 Similarly an email address can be updated as well.
 
 ```bash
-curl -X PUT http://hivex.revolko.com/api/v1/users/settings \
+curl -X PUT http://revolko.com/api/v1/users/settings \
 --header "Content-Type: application/x-www-form-urlencoded" \
 --header "Authorization: Bearer <JWT token>" \
 --data "action=update_email&user[email]=new.email@example.com"
@@ -51,10 +51,10 @@ curl -X PUT http://hivex.revolko.com/api/v1/users/settings \
 However, the new email address must be confirmed.
 
 ### GET /users/settings/confirm-email/:token
-Upon requesting the change, the new email address receives an email with the confirmation link: `http://hivex.revolko.com/api/v1/users/settings/confirm-email/<token>`. The confirmation can be done by issuing the request (for now the clicking does not work as the API must authorize a user).
+Upon requesting the change, the new email address receives an email with the confirmation link: `http://revolko.com/api/v1/users/settings/confirm-email/<token>`. The confirmation can be done by issuing the request (for now the clicking does not work as the API must authorize a user).
 
 ```bash
-curl http://hivex.revolko.com/api/v1/users/settings/confirm-email/generated-token \
+curl http://revolko.com/api/v1/users/settings/confirm-email/generated-token \
 --header "Authorization: Bearer <JWT token>"
 ```
 
@@ -62,7 +62,7 @@ curl http://hivex.revolko.com/api/v1/users/settings/confirm-email/generated-toke
 If a user is registered they can login using the `magic link` method.
 
 ```bash
-curl -X POST http://hivex.revolko.com/api/v1/users/log-in \
+curl -X POST http://revolko.com/api/v1/users/log-in \
 --header "Content-Type: application/x-www-form-urlencoded" \
 --data "user[email]=test@example.com"
 ```
@@ -72,7 +72,7 @@ This request triggers an email with the log-in link. See [log-in link](#get-user
 Additionally, if a user password is set they can log in directly using correct email and password combination.
 
 ```bash
-curl -X POST http://hivex.revolko.com/api/v1/users/log-in \
+curl -X POST http://revolko.com/api/v1/users/log-in \
 --header "Content-Type: application/x-www-form-urlencoded" \
 --data "user[email]=test@example.com&user[password]=MyNewPassw0rd"
 ```
@@ -84,7 +84,7 @@ Loged-in users can see containers, create a container and delete their container
 List all containers.
 
 ```bash
-curl http://hivex.revolko.com/api/v1/containers \
+curl http://revolko.com/api/v1/containers \
 --header "Accept: application/json" \
 --header "Authorization: Bearer <JWT token>"
 ```
@@ -93,7 +93,7 @@ curl http://hivex.revolko.com/api/v1/containers \
 Get detailed information about a container. Only user owning the contianer can see its details.
 
 ```bash
-curl http://hivex.revolko.com/api/v1/containers/<id> \
+curl http://revolko.com/api/v1/containers/<id> \
 --header "Accept: application/json" \
 --header "Authorization: Bearer <JWT token>"
 ```
@@ -102,7 +102,7 @@ curl http://hivex.revolko.com/api/v1/containers/<id> \
 Create a new container. Create and start a docker container, register the new container to reverse proxy (nginx).
 
 ```bash
-curl -X POST http://hivex.revolko.com/api/v1/containers \
+curl -X POST http://revolko.com/api/v1/containers \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT token>" \
 --data "{\"container\": { \
@@ -127,7 +127,7 @@ A `container` object defines:
 Delete a container. Note, the request must set the query parameter `force=true` if the Docker container is in running state.
 
 ```bash
-curl -X DELETE http://hivex.revolko.com/api/v1/containers/<id>?force=true \
+curl -X DELETE http://revolko.com/api/v1/containers/<id>?force=true \
 --header "Authorization: Bearer <JWT token>"
 ```
 
@@ -138,7 +138,7 @@ Loged-in users can create list available Docker images on the machine and create
 List all images.
 
 ```bash
-curl http://hivex.revolko.com/api/v1/images \
+curl http://revolko.com/api/v1/images \
 --header "Accept: application/json" \
 --header "Authorization: Bearer <JWT token>"
 
@@ -146,7 +146,7 @@ curl http://hivex.revolko.com/api/v1/images \
 Images can be pulled from the docker.hub (just like using docker pull on the machine). Note, only public images can be pulled.
 
 ```bash
-curl -X POST http://hivex.revolko.com/api/v1/images/pull \
+curl -X POST http://revolko.com/api/v1/images/pull \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT token>" \
 --data "{ \
@@ -161,7 +161,7 @@ curl -X POST http://hivex.revolko.com/api/v1/images/pull \
 Besides pulling, images can be built from any **public** git repositories.
 
 ```bash
-curl -X POST http://hivex.revolko.com/api/v1/images/build \
+curl -X POST http://revolko.com/api/v1/images/build \
 --header "Content-Type: application/json" \
 --header "Authorization: Bearer <JWT token>" \
 --data "{ \
